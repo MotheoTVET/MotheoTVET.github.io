@@ -175,6 +175,7 @@
                             <a href="broad_management.html" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">Broad Management</a>
                             <a href="activities.html" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">Activities</a>
                             <a href="gallery.html" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">Gallery</a>
+                            <a href="magazine.html" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">Magazine</a>
                         </div>
                     </div>
                     <div class="relative group">
@@ -229,6 +230,7 @@
                             <a href="broad_management.html" class="block rounded-lg px-4 py-3 hover:bg-gray-100">Broad Management</a>
                             <a href="activities.html" class="block rounded-lg px-4 py-3 hover:bg-gray-100">Activities</a>
                             <a href="gallery.html" class="block rounded-lg px-4 py-3 hover:bg-gray-100">Gallery</a>
+                            <a href="magazine.html" class="block rounded-lg px-4 py-3 hover:bg-gray-100">Magazine</a>
                         </div>
                     </div>
                     <div>
@@ -252,28 +254,34 @@
             <section class="relative h-[500px] overflow-hidden">
                 <div id="carousel" class="flex transition-transform duration-700">
                     <img
-                        src="imgs/441451247_825543429600976_8441045726350313170_n-1.jpg
-                        class="w-full object-cover h-[500px]"
+                        src="imgs/441451247_825543429600976_8441045726350313170_n-1.jpg"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                     <img
                         src="imgs/442416471_825543412934311_3141828989324814604_n-1.jpg"
-                        class="w-full object-cover h-[500px]"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                     <img
                         src="imgs/442414362_825543399600979_2159878014284257975_n-1.jpg"
-                        class="w-full object-cover h-[500px]"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                     <img
                         src="imgs/442421247_825543216267664_7990271645323029020_n-1.jpg"
-                        class="w-full object-cover h-[500px]"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                     <img
                         src="imgs/442474054_825543096267676_7367402085161985737_n-1.jpg"
-                        class="w-full object-cover h-[500px]"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                     <img
                         src="imgs/441456540_825542629601056_1660217357845594559_n-1.jpg"
-                        class="w-full object-cover h-[500px]"
+                        class="w-full shrink-0 object-cover h-[500px]"
+                        alt=""
                     />
                 </div>
                 <div class="absolute inset-0 bg-black/50"></div>
@@ -530,53 +538,35 @@
             <!-- ========================================== -->
             <script>
                 let motheoCurrentIndex = 0;
-                const motheoTotalSlides = 2;
                 let motheoSlideTimer = null;
                 const slideDuration = 8000; // Switch slides every 8 seconds
 
+                // Works with however many slides are present (a slide can be commented out safely).
+                const motheoSlides = Array.from(document.querySelectorAll('#motheo-hero-slider-container .motheo-slide'));
+                const motheoTotalSlides = motheoSlides.length;
+                const motheoDots = Array.from(document.querySelectorAll('[id^="motheo-dot-"]'));
+
                 function motheoSwitchSlide(index) {
-                    motheoCurrentIndex = index;
+                    if (!motheoTotalSlides) return;
+                    motheoCurrentIndex = ((index % motheoTotalSlides) + motheoTotalSlides) % motheoTotalSlides;
 
-                    const slide1 = document.getElementById('motheo-slide-1');
-                    const slide2 = document.getElementById('motheo-slide-2');
-                    const dot0 = document.getElementById('motheo-dot-0');
-                    const dot1 = document.getElementById('motheo-dot-1');
+                    motheoSlides.forEach((slide, i) => {
+                        const active = i === motheoCurrentIndex;
+                        slide.classList.toggle('opacity-100', active);
+                        slide.classList.toggle('opacity-0', !active);
+                        slide.classList.toggle('pointer-events-none', !active);
+                        slide.style.zIndex = active ? '10' : '0';
+                    });
+                    motheoDots.forEach((dot, i) => {
+                        const active = i === motheoCurrentIndex;
+                        dot.classList.toggle('bg-[#f3a214]', active);
+                        dot.classList.toggle('bg-white/40', !active);
+                    });
 
-                    if (index === 0) {
-                        // Display Slide 1
-                        slide1.classList.remove('opacity-0', 'pointer-events-none');
-                        slide1.classList.add('opacity-100');
-                        slide1.style.zIndex = '10';
-
-                        slide2.classList.add('opacity-0', 'pointer-events-none');
-                        slide2.classList.remove('opacity-100');
-                        slide2.style.zIndex = '0';
-
-                        // Dot indicators
-                        dot0.classList.remove('bg-white/40');
-                        dot0.classList.add('bg-[#f3a214]');
-                        dot1.classList.add('bg-white/40');
-                        dot1.classList.remove('bg-[#f3a214]');
-                    } else {
-                        // Display Slide 2
-                        slide2.classList.remove('opacity-0', 'pointer-events-none');
-                        slide2.classList.add('opacity-100');
-                        slide2.style.zIndex = '10';
-
-                        slide1.classList.add('opacity-0', 'pointer-events-none');
-                        slide1.classList.remove('opacity-100');
-                        slide1.style.zIndex = '0';
-
-                        // Dot indicators
-                        dot1.classList.remove('bg-white/40');
-                        dot1.classList.add('bg-[#f3a214]');
-                        dot0.classList.add('bg-white/40');
-                        dot0.classList.remove('bg-[#f3a214]');
+                    if (motheoTotalSlides > 1) {
+                        resetProgressBar();
+                        startAutoSlide();
                     }
-
-                    // Reset progress bar on change
-                    resetProgressBar();
-                    startAutoSlide();
                 }
 
                 function motheoNextSlide() {
@@ -643,7 +633,16 @@
 
                 // Run when the DOM and page is loaded
                 document.addEventListener("DOMContentLoaded", function() {
-                    motheoSwitchSlide(0); // Start with slide 1
+                    // One slide only: hide the arrows, dots and progress bar.
+                    if (motheoTotalSlides <= 1) {
+                        motheoDots[0]?.closest('.absolute')?.classList.add('hidden');
+                        document.getElementById('slide-progress-bar')?.classList.add('hidden');
+                    }
+                    motheoDots.forEach((dot, i) => {
+                        if (i >= motheoTotalSlides) dot.classList.add('hidden');
+                        dot.setAttribute('onclick', 'motheoSwitchSlide(' + i + ')');
+                    });
+                    motheoSwitchSlide(0);
                 });
             </script>
             <!-- ================= CTA ================= -->
@@ -1035,6 +1034,57 @@
                         </div>
                     </section>
 
+                    <!-- ================= MAGAZINE (latest issue, from js/magazine-issues.js) ================= -->
+                    <section id="homeMagazine" class="hidden relative overflow-hidden bg-gradient-to-br from-[#001736] via-[#00204a] to-[#043372] text-white">
+                        <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#f3a214]/10" aria-hidden="true"></div>
+                        <div class="relative max-w-5xl mx-auto px-4 py-14 md:py-16 grid md:grid-cols-[minmax(0,34rem)_auto] md:justify-center gap-10 md:gap-20 items-center">
+                            <div class="order-2 md:order-1 text-center md:text-left">
+                                <p class="text-xs font-bold text-[#f3a214] uppercase tracking-widest mb-3">Motheo Magazine · <span data-mag-date></span></p>
+                                <h2 class="text-3xl md:text-4xl font-semibold !text-white">Our latest issue is out</h2>
+                                <p class="mt-4 text-white/80 leading-relaxed max-w-xl mx-auto md:mx-0" data-mag-desc>
+                                    Stories, achievements and news from our students, lecturers and campuses.
+                                </p>
+                                <div class="mt-7 flex flex-wrap gap-3 justify-center md:justify-start">
+                                    <a data-mag-read href="magazine.html" class="inline-flex items-center gap-2 bg-[#f3a214] hover:bg-[#d98f0c] text-[#001736] font-bold px-6 py-3 rounded-lg transition">
+                                        <span>Read <span data-mag-title></span></span> <span aria-hidden="true">→</span>
+                                    </a>
+                                    <a href="magazine.html" class="inline-flex items-center px-6 py-3 rounded-lg border border-white/30 !text-white hover:bg-white/10 transition">All issues</a>
+                                </div>
+                            </div>
+                            <a data-mag-read href="magazine.html" class="order-1 md:order-2 group block mx-auto w-44 md:w-56">
+                                <div data-mag-cover class="rounded-md overflow-hidden bg-white shadow-2xl rotate-3 transition duration-500 group-hover:rotate-0 group-hover:-translate-y-1" style="aspect-ratio: 210 / 297"></div>
+                            </a>
+                        </div>
+                    </section>
+                    <script src="js/magazine-issues.js"></script>
+                    <script>
+                        // Plain script (not a module) so the band also shows when index.html is opened as a file.
+                        (function () {
+                            var issue = (window.MAGAZINE_ISSUES || [])[0];
+                            var box = document.getElementById("homeMagazine");
+                            if (!issue || !box) return;
+                            var link = "magazine.html#issue=" + encodeURIComponent(issue.id);
+                            box.querySelectorAll("[data-mag-read]").forEach(function (a) { a.href = link; });
+                            box.querySelector("[data-mag-title]").textContent = issue.title;
+                            box.querySelector("[data-mag-date]").textContent = issue.date || "";
+                            if (issue.description) box.querySelector("[data-mag-desc]").textContent = issue.description;
+                            box.classList.remove("hidden");
+                            var coverBox = box.querySelector("[data-mag-cover]");
+                            if (issue.cover) {
+                                var img = document.createElement("img");
+                                img.src = issue.cover;
+                                img.alt = "Cover of Motheo Magazine " + issue.title;
+                                img.className = "w-full h-full object-cover";
+                                coverBox.appendChild(img);
+                            } else {
+                                // No cover image: draw page 1 of the PDF (needs a web server, e.g. GitHub Pages).
+                                coverBox.style.background = "linear-gradient(135deg,#043372,#001736)";
+                                import("./js/magazine.js").then(function (m) { m.lazyCover(issue, coverBox); }).catch(function () {});
+                            }
+                        })();
+                    </script>
+
+
                     <section class="py-16 bg-white">
                         <div class="max-w-6xl mx-auto px-4">
 
@@ -1320,6 +1370,7 @@
                       <a href="broad_management.html" class="block hover:text-blue-600">Broad Management</a>
                       <a href="activities.html" class="block hover:text-blue-600">Activities</a>
                       <a href="gallery.html" class="block hover:text-blue-600">Gallery</a>
+                      <a href="magazine.html" class="block hover:text-blue-600">Magazine</a>
                     </div>
                   </div>
 
@@ -1483,13 +1534,14 @@
                     .classList.toggle("hidden");
             }
             // CAROUSEL
-            let index = 0;
             const carousel = document.getElementById("carousel");
-
-            setInterval(() => {
-                index = (index + 1) % 3;
-                carousel.style.transform = `translateX(-${index * 100}%)`;
-            }, 3000);
+            if (carousel && carousel.children.length > 1) {
+                let index = 0;
+                setInterval(() => {
+                    index = (index + 1) % carousel.children.length;
+                    carousel.style.transform = `translateX(-${index * 100}%)`;
+                }, 4000);
+            }
 
             // SCROLL ANIMATION
             const observer = new IntersectionObserver((entries) => {

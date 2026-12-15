@@ -14,7 +14,7 @@
     });
 
     // Highlight parent dropdown button when a sub-page is active
-    var underAbout = ['profile.html', 'broad_management.html', 'activities.html', 'gallery.html'];
+    var underAbout = ['profile.html', 'broad_management.html', 'activities.html', 'gallery.html', 'magazine.html'];
     var underRegistration = ['prospectus.html'];
     var dropdownBtns = document.querySelectorAll('header nav .relative.group > button');
 

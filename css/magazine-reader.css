@@ -1,0 +1,7 @@
+/* Loaded into the PDF.js viewer by magazine.html: hide tools readers don't need. */
+#editorModeButtons,
+#editorModeSeparator,
+#openFile,
+#secondaryOpenFile {
+    display: none !important;
+}
